@@ -1,7 +1,28 @@
-## Activity 数据来源与排序
+！！！
+Please note that the downloaded activity data may have a reverse order issue. You can use the code in this repository to correct it, or correct it yourself and conduct experiments.
 
-随包 prepared_activity.pt 与 2026-11-07“原始排序重建_双KAFNet”实验的 data/prepared_activity.pt 字节一致（SHA256：a36b667b24df7565b024e184bc36b31cc249e65a44a70aeda4f3d5b2724073e3）。该实验 prepare_data.py 调用 code/lib/parse_datasets.py 和修正的 code/lib/person_activity.py 生成。
+## Data
+The four benchmarks used in this work follow the data organization of
+**t-PatchGNN** (Zhang et al., ICML 2024) and can be obtained from its public
 
-当前 lib/person_activity.py 已同步该修正：记录按首次出现顺序分组，记录内按原始整数时间戳稳定排序，然后以最早时刻为原点量化为毫秒，并按原有规则合并同时间同传感器观测。观测值和掩码随整条原始记录一起处理，真实零值仍有效。切窗前检查时间单调性。
+| Dataset      | Variables | Source / notes |
+|--------------|-----------|----------------|
+| Activity     | 12        | Human-activity recordings; see the t-PatchGNN repository. |
+| PhysioNet    | 41        | PhysioNet/Computing in Cardiology Challenge 2012 (ICU mortality). |
+| USHCN        | 5         | U.S. Historical Climatology Network (daily climate observations). |
+| MIMIC-III    | 96        | Restricted-access. The t-PatchGNN-processed release is hosted on
+|              |           | PhysioNet: <https://physionet.org/content/mimic-iii-ext-tpatchgnn/1.0.0/>;
+|              |           | credentialed access requires applying through PhysioNet. |
 
-处理输出仍为 activity/processed/data.pt。已有 data.pt 不会自动覆盖；若提供旧的倒序 data.pt，切窗会报错，应在新数据目录用原始文本重新处理。默认训练仍直接读取随包 prepared_activity.pt，不重新生成。此次代码修正未修改冻结数据文件。
+**Obtaining and placing the data.** Download the four datasets from the
+t-PatchGNN repository and place the processed files under `data/`, matching the
+layout expected by `lib/data.py`:
+
+- Activity:  `data/activity/processed/data.pt`
+- PhysioNet: `data/physionet/processed/set-a_0.0.pt`, `set-b_0.0.pt`, `set-c_0.0.pt`
+- USHCN:     `data/ushcn/processed/ushcn.pt`
+- MIMIC:     `data/mimic/processed/mimic.pt`
+
+If the repository provides raw data instead of preprocessed files, run its
+preprocessing script (or `lib/parse_datasets.py` in this repository) to generate
+the files above.
