@@ -1,0 +1,9 @@
+# Python 3.12; see requirements-cu128.txt for this computer's GPU build.
+torch==2.7.1
+torchvision==0.22.1
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+tqdm==4.67.1
