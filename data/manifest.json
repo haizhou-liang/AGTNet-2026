@@ -1,0 +1,17 @@
+{
+  "activity": {
+    "file": "data/prepared_activity.pt",
+    "sha256": "a36b667b24df7565b024e184bc36b31cc249e65a44a70aeda4f3d5b2724073e3",
+    "bytes": 73114375
+  },
+  "physionet": {
+    "file": "data/prepared_physionet.pt",
+    "sha256": "f42f6b40524fe6fec75bcbab74469d4527080512f8caab0df807cbf81e89f8cc",
+    "bytes": 316053127
+  },
+  "ushcn": {
+    "file": "data/prepared_ushcn.pt",
+    "sha256": "dcb40f00b9132bd29172246c4153ee62015ef042d31af4137fcd7d63a4d26676",
+    "bytes": 231787399
+  }
+}
